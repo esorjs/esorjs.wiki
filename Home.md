@@ -45,11 +45,11 @@ component('my-component', () => {
 Esor utiliza un sistema de reactividad basado en señales (signals). Puedes crear señales y efectos para manejar el estado reactivo.
 
 ```javascript
-import { useSignal, useEffect } from 'esor';
+import { signal, effect } from 'esor';
 
-const [count, setCount] = useSignal(0);
+const [count, setCount] = signal(0);
 
-useEffect(() => {
+effect(() => {
   console.log(`El contador es: ${count()}`);
 });
 ```
@@ -59,15 +59,15 @@ useEffect(() => {
 ### Contador Básico
 
 ```javascript
-import { component, html, useSignal } from 'esor';
+import { component, html, signal } from 'esor';
 
 component('my-counter', () => {
-  const [count, setCount] = useSignal(0);
+  const [count, setCount] = signal(0);
 
   return html`
     <div>
       <p>Contador: ${count}</p>
-      <button @click=${() => setCount(count + 1)}>Incrementar</button>
+      <button onclick=${() => setCount(count() + 1)}>Incrementar</button>
     </div>
   `;
 });
@@ -76,11 +76,11 @@ component('my-counter', () => {
 ### Lista de Tareas
 
 ```javascript
-import { component, html, useSignal } from 'esor';
+import { component, html, signal } from 'esor';
 
 component('todo-list', () => {
-  const [todos, setTodos] = useSignal([]);
-  const [newTodo, setNewTodo] = useSignal('');
+  const [todos, setTodos] = signal([]);
+  const [newTodo, setNewTodo] = signal('');
 
   const addTodo = () => {
     setTodos([...todos(), newTodo()]);
@@ -89,8 +89,8 @@ component('todo-list', () => {
 
   return html`
     <div>
-      <input type="text" value=${newTodo()} @input=${(e) => setNewTodo(e.target.value)} />
-      <button @click=${addTodo}>Agregar Tarea</button>
+      <input type="text" value=${newTodo()} oninput=${(e) => setNewTodo(e.target.value)} />
+      <button onclick=${addTodo}>Agregar Tarea</button>
       <ul>
         ${todos().map(todo => html`<li>${todo}</li>`)}
       </ul>
@@ -114,15 +114,15 @@ component(name: string, render: () => TemplateResult);
 Crea una nueva señal reactiva.
 
 ```javascript
-const [value, setValue] = useSignal(initialValue);
+const [value, setValue] = signal(initialValue);
 ```
 
-### `useEffect`
+### `effect`
 
 Crea un efecto que se ejecuta cuando cambian las señales dependientes.
 
 ```javascript
-useEffect(() => {
+effect(() => {
   // código del efecto
 });
 ```
