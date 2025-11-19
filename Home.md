@@ -109,7 +109,7 @@ Define un nuevo componente.
 component(name: string, render: () => TemplateResult);
 ```
 
-### `useSignal`
+### `signal`
 
 Crea una nueva señal reactiva.
 
